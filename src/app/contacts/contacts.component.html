@@ -1,1 +1,60 @@
-<h2>Create Contacts Here!</h2>
+<ng-container *ngIf="messageBundle$ | async as messages">
+  <h2>{{ messages['form.label.title'] }}</h2>
+
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form-container">
+    <mat-accordion formArrayName="contacts">
+      <mat-expansion-panel *ngFor="let contactGroup of contacts.controls; let i = index" [expanded]="i === 0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ messages['form.label.title'] }} {{ i + 1 }}</mat-panel-title>
+          <mat-panel-description>Fill out contact #{{ i + 1 }}</mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <div [formGroupName]="i">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>{{ messages['form.label.name'] }}</mat-label>
+            <input matInput formControlName="name" placeholder="Enter {{ messages['form.label.name'] | lowercase }}" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>{{ messages['form.label.address'] }}</mat-label>
+            <input matInput formControlName="address" type="text" placeholder="Enter {{ messages['form.label.address'] | lowercase }}" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>{{ messages['form.label.city'] }}</mat-label>
+            <input matInput formControlName="city" type="text" placeholder="Enter {{ messages['form.label.city'] | lowercase }}" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>{{ messages['form.label.state'] }}</mat-label>
+            <mat-select formControlName="state">
+              <mat-option *ngFor="let state of states$ | async" [value]="state">
+                {{ state }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>{{ messages['form.label.zip'] }}</mat-label>
+            <input matInput formControlName="zipcode" type="text" placeholder="Enter {{ messages['form.label.zip'] | lowercase }}" />
+          </mat-form-field>
+
+          <mat-action-row>
+            <button mat-flat-button color="warn" type="button" *ngIf="contacts.length > 1" (click)="removeContact(i)">Remove</button>
+          </mat-action-row>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="button" (click)="addContact()">Add Contact</button>
+      <button mat-raised-button color="accent" type="submit">Submit All</button>
+      <button mat-raised-button color="warn" type="button" (click)="onCancel()">Cancel</button>
+    </div>
+  </form>
+
+  <div *ngIf="submitResult" class="submit-result">
+    {{ submitResult }}
+  </div>
+</ng-container>
+

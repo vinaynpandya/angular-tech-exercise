@@ -2,6 +2,13 @@
   padding-bottom: 20px;
 }
 
+.actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .flex-row {
   display: flex;
   flex-flow: row nowrap;
